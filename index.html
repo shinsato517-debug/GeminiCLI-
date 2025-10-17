@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web開発 クリエイターズ・ロードマップ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-color: #007BFF;
+            --accent-color-light: #4D9FFF;
+            --bg-color: #f0f2f5;
+            --card-bg-color: rgba(255, 255, 255, 0.85);
+            --text-color: #212529;
+            --heading-color: #000;
+            --border-color: #e9ecef;
+            --shadow-color: rgba(0, 0, 0, 0.07);
+        }
+        body.dark-mode {
+            --bg-color: #121212;
+            --card-bg-color: rgba(29, 29, 29, 0.8);
+            --text-color: #e0e0e0;
+            --heading-color: #ffffff;
+            --border-color: #343a40;
+            --shadow-color: rgba(0, 0, 0, 0.25);
+        }
+        body { background-color: var(--bg-color); color: var(--text-color); font-family: 'Noto Sans JP', sans-serif; font-size: 1.125rem; line-height: 1.7; transition: background-color 0.3s, color 0.3s; padding-bottom: 4rem; }
+        .container { max-width: 900px; }
+        .hero-section { background: linear-gradient(135deg, var(--accent-color), var(--accent-color-light)); color: white; padding: 4rem 2rem; border-radius: 1.5rem; text-align: center; margin-top: 2rem; margin-bottom: 3rem; position: relative; }
+        .hero-section h1 { font-weight: 700; font-size: 2.8rem; }
+        .theme-toggle-button { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.2); color: white; border: none; border-radius: 50%; width: 45px; height: 45px; font-size: 20px; cursor: pointer; transition: background-color 0.3s; }
+        .theme-toggle-button:hover { background: rgba(255,255,255,0.3); }
+        .section { background-color: var(--card-bg-color); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 2.5rem; border-radius: 1rem; margin-bottom: 1.5rem; border: 1px solid var(--border-color); box-shadow: 0 8px 24px var(--shadow-color); transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s; }
+        .section h2 { font-weight: 700; color: var(--heading-color); margin-bottom: 1.5rem; border-bottom: 3px solid var(--accent-color); padding-bottom: 0.75rem; }
+        .section h3 { font-weight: 500; color: var(--accent-color); margin-top: 2rem; }
+        .code-block { background-color: #2d2d2d; color: #f8f8f2; font-family: 'Source Code Pro', monospace; padding: 1.5rem; border-radius: 0.5rem; margin-top: 1rem; white-space: pre-wrap; word-wrap: break-word; }
+        .code-block code, .code-block pre { color: #f8f8f2; }
+        footer { text-align: center; padding: 2rem 0; opacity: 0.7; }
+        .btn-primary { background-color: var(--accent-color); border-color: var(--accent-color); }
+        .btn-primary:hover { background-color: var(--accent-color-light); border-color: var(--accent-color-light); }
+        .nav-tabs { border-bottom-color: var(--border-color); }
+        .nav-tabs .nav-link { color: var(--text-color); transition: background-color 0.2s, color 0.2s; }
+        .nav-tabs .nav-link:not(.active):hover { background-color: rgba(128, 128, 128, 0.1); border-color: transparent; }
+        .nav-tabs .nav-link.active { color: #ffffff; font-weight: 500; background-color: var(--accent-color); border-color: var(--accent-color); }
+        body.dark-mode .nav-tabs .nav-link:not(.active) { color: rgba(255, 255, 255, 0.7); }
+        body.dark-mode .nav-tabs .nav-link:not(.active):hover { background-color: rgba(255, 255, 255, 0.1); }
+        .tab-content { max-height: 65vh; overflow-y: auto; padding: 1.5rem; border: 1px solid var(--border-color); border-top: none; border-radius: 0 0 0.5rem 0.5rem; }
+        /* Custom Accordion Styles */
+        .accordion-button { font-size: 1.15rem; font-weight: 500; }
+        .accordion-button:not(.collapsed) { color: #ffffff; background-color: var(--accent-color); }
+        .accordion-button:not(.collapsed)::after { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e"); }
+        .accordion-button:focus { box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25); }
+
+
+        
+
+        a { color: var(--accent-color); }
+        .chat-widget { position: fixed; bottom: 0; left: 20px; width: 350px; box-shadow: 0 0 25px rgba(0,0,0,0.15); border-top-left-radius: 15px; border-top-right-radius: 15px; overflow: hidden; z-index: 1000; }
+        .chat-header { background: linear-gradient(135deg, var(--accent-color), var(--accent-color-light)); color: white; padding: 0.75rem 1rem; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .chat-header::after { content: '▲'; font-size: 12px; transition: transform 0.3s ease-in-out; }
+        .chat-widget.open .chat-header::after { transform: rotate(180deg); }
+        .chat-content-wrapper { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out; background-color: var(--card-bg-color); backdrop-filter: blur(10px); }
+        .chat-widget.open .chat-content-wrapper { max-height: 500px; }
+        .chat-body { height: 400px; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+        .chat-message { padding: 0.5rem 1rem; border-radius: 1rem; max-width: 80%; word-wrap: break-word; }
+        .chat-message.user { background-color: var(--border-color); align-self: flex-end; }
+        .chat-message.bot { background-color: var(--accent-color); color: white; align-self: flex-start; }
+        .chat-footer { padding: 0.5rem; border-top: 1px solid var(--border-color); display: flex; }
+        .chat-footer input { flex-grow: 1; border: none; padding: 0.5rem; border-radius: 0.5rem; background-color: transparent; color: var(--text-color); }
+        .chat-footer input:focus { outline: none; }
+        .chat-footer button { background: none; border: none; color: var(--accent-color); font-weight: bold; padding: 0.5rem 1rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="hero-section">
+            <button id="theme-toggle" class="theme-toggle-button">🌙</button>
+            <h1>Web開発 クリエイターズ・ロードマップ</h1>
+            <p class="lead">君のアイデアを、世界を動かすアプリやサイトに変えてみないか？このページは、未来のクリエイターである君が、その第一歩を踏み出すためのロードマップだ。AIという最強のサポーターと一緒に、ものづくりの世界へ飛び込もう！</p>
+        </header>
+
+        <main>
+            <section id="intro" class="section">
+                <h2>1. はじめに：ここが君の秘密基地</h2>
+                <p>君のアイデアを形にするには、いくつかの強力なツールで武装した「開発基地」が必要だ。ここでは、プロのクリエイターも使っている基本ツールキットの揃え方を解説する。それぞれのツールがどういう役割を持つのか、しっかりナビゲートするので、安心してついてきてほしい。</p>
+            </section>
+            <section id="tools" class="section">
+                <h2>2. 基本ツールキットを揃えよう</h2>
+                <h3 class="mt-4">Node.js：万能パワージェネレーター</h3>
+                <p>これは、様々な開発ツールやコマンドを動かすための「心臓部」となるパワフルなエンジンだ。まずは、この開発の拠点となるベースキャンプを設営しよう。</p>
+                <a href="https://nodejs.org/" target="_blank" class="btn btn-primary">Node.js公式サイトへ</a>
+                
+                <h3 class="mt-4">Visual Studio Code：ハイテクスケッチブック</h3>
+                <p>コードを書くための、超高機能なデジタル・スケッチブック。入力のヒントをくれたり、コードを構造的に色分けしてくれたり、君の思考をスムーズに形にするのを助けてくれる。</p>
+                <a href="https://code.visualstudio.com/" target="_blank" class="btn btn-primary">VS Code公式サイトへ</a>
+
+                <h4 class="mt-4">Live Server：リアルタイムプレビューモニター</h4>
+                <p>VS Codeをさらにパワーアップさせる拡張機能。設計図（コード）の変更が、即座に完成形にどう反映されるかを見せてくれるモニターだ。試行錯誤の結果がすぐに分かるので、開発スピードが劇的にアップする。</p>
+            </section>
+            <section id="gemini-cli" class="section">
+                <h2>3. AIサポーターをセットアップ</h2>
+                <p>Node.jsをインストールしたことで、`npm`という強力なコマンドが使えるようになった。`npm`は、世界中にある便利なツールを、コマンド一つで自分のPCにインストールしてくれるパッケージマネージャーだ。これを使って、君のコーディングをサポートするAI、Geminiをセットアップしよう。</p>
+                <div class="code-block"><code>npm install -g @google/gemini-cli</code></div>
+            </section>
+
+                        <section id="gemini-boot" class="section">
+
+                            <h2>4. AIサポーターを起動して、相棒と話そう</h2>
+
+                            <p>インストールが完了したら、コマンドプロンプトを起動して <code>gemini</code> と入力し、AIとの対話を始めよう。プログラミングで行き詰まったら、いつでも"相棒"に相談だ！</p>
+
+                            <details class="mt-3">
+
+                                <summary><strong>【もっと詳しく】起動の手順と画面のイメージ</strong></summary>
+
+                                <div class="border p-3 mt-2 rounded">
+
+                                    <p>まず、Windowsのスタートメニューで「cmd」と検索して<strong>コマンドプロンプト</strong>を起動しよう。黒い画面が出てきても、怖がらなくて大丈夫。ここが君の秘密基地のコンソールだ。</p>
+
+                                    <p>準備ができたら、このコマンドを打ち込んで、Enterキーを押すんだ。</p>
+
+                                    <div class="code-block"><code>gemini</code></div>
+
+                                    <p>すると、画面が切り替わり、AIが君に話しかけてくるはずだ。「こんにちは！私はGoogleによってトレーニングされた、大規模言語モデルです。」のようにね。これで、君とAIとのホットラインが開通したことになる。</p>
+
+                                    <p>さあ、最初の挨拶として「こんにちは！」と入力してみよう。</p>
+
+                                </div>
+
+                            </details>
+
+                        </section>
+
+            
+
+                        <section id="command-reference" class="section">
+
+                            <h2>5. コマンド早見表（チートシート）</h2>
+
+                            <p>このロードマップで登場する基本的なコマンドの一覧だ。分からなくなったら、ここに戻って確認しよう。</p>
+
+                            <table class="table table-bordered">
+
+                                <thead class="table-light">
+
+                                    <tr>
+
+                                        <th>コマンド</th>
+
+                                        <th>何をするもの？</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td><code>ls</code></td>
+                                        <td>ファイルやフォルダの一覧を表示する</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>pwd</code></td>
+                                        <td>現在の作業場所（ディレクトリ）のフルパスを表示する</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>cd [フォルダ名]</code></td>
+                                        <td>指定したフォルダに移動する（現在地を変更する）</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>mkdir [フォルダ名]</code></td>
+                                        <td>新しいフォルダ（ディレクトリ）を作成する</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>cat [ファイル名]</code></td>
+                                        <td>ファイルの中身を表示する</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>npm install -g @google/gemini-cli</code></td>
+                                        <td>AIサポーター(Gemini)をPCにインストールする（最初の1回だけ）</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>gemini</code></td>
+                                        <td>AIサポーターを起動して、対話を始める</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>npm init -y</code></td>
+                                        <td>Node.jsプロジェクトの設計図(package.json)を自動で作る</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>npm install [パッケージ名]</code></td>
+                                        <td>Node.jsプロジェクトに便利な機能（パッケージ）を追加する</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>node [ファイル名].js</code></td>
+                                        <td>JavaScriptのプログラムを実行する</td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </section>
+
+            
+
+                        <section id="exercise" class="section">
+
+                            <h2>6. 実践プロジェクトに挑戦！</h2>
+                <p>いよいよ、ここからが本番だ！実際にコードを書きながら、Web制作のスキルをマスターしていくぞ。各プロジェクトでは、まず専用のフォルダを作り、コマンドプロンプトで<strong><code>cd</code></strong>コマンドを使ってそのフォルダに「移動」してから作業を始めるのが基本だ。コンピューターに「今、この場所で作業するよ」と教えてあげるイメージだね。分からなくなったら、上の「コマンド早見表」をチェックしよう。</p>
+                <ul class="nav nav-tabs nav-fill mb-4" id="exerciseTab" role="tablist">
+                    <li class="nav-item" role="presentation"><button class="nav-link active" id="html-tab" data-bs-toggle="tab" data-bs-target="#html-exercise" type="button" role="tab" aria-controls="html-exercise" aria-selected="true">Project 1：HTMLで自己紹介</button></li>
+                    <li class="nav-item" role="presentation"><button class="nav-link" id="app-tab" data-bs-toggle="tab" data-bs-target="#app-exercise" type="button" role="tab" aria-controls="app-exercise" aria-selected="false">Project 2：Webアプリ開発</button></li>
+                    <li class="nav-item" role="presentation"><button class="nav-link" id="backend-tab" data-bs-toggle="tab" data-bs-target="#backend-exercise" type="button" role="tab" aria-controls="backend-exercise" aria-selected="false">Project 3：AIと繋がる</button></li>
+                </ul>
+                <div class="tab-content" id="exerciseTabContent">
+                    <div class="tab-pane fade show active" id="html-exercise" role="tabpanel" aria-labelledby="html-tab">
+                        <div class="accordion" id="accordionHtml">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHtmlOne" aria-expanded="true" aria-controls="collapseHtmlOne">ステップ1：HTMLの基本構造とプレビュー</button>
+                                </h2>
+                                <div id="collapseHtmlOne" class="accordion-collapse collapse show" data-bs-parent="#accordionHtml">
+                                    <div class="accordion-body">
+                                        <p>まずは <code>profile.html</code> というファイルを作り、基本的な雛形を書き込もう。HTMLは、<code>&lt;html&gt;</code>や<code>&lt;body&gt;</code>といったタグの入れ子構造で出来ている。</p>
+                                        <h4 class="mt-4">VS CodeとLive Serverでリアルタイムプレビュー！</h4>
+                                        <p>VS Codeの拡張機能「Live Server」を使うと、コードの変更を即座にブラウザに反映させることができ、開発効率が劇的に向上します。画像や動画での説明はできませんが、以下にその手順を詳しく解説します。</p>
+
+                                        <h5>ステップA：Live Serverのインストール（初回のみ）</h5>
+                                        <ol>
+                                            <li>VS Codeの左側にある四角が4つ並んだアイコン（<strong>拡張機能ビュー</strong>）をクリックします。</li>
+                                            <li>上部の検索バーに <code>Live Server</code> と入力します。</li>
+                                            <li>検索結果に表示された「Live Server」（作者: Ritwick Dey）の「インストール」ボタンをクリックします。</li>
+                                        </ol>
+                                        <div class="code-block" style="text-align: left; font-size: 0.9em;">
+                                        <pre><code>
++---------------------------------+
+| 拡張機能: マーケットプレイス    |
+|---------------------------------|
+|  [ Live Server           ] 検索 |
+|---------------------------------|
+| ▲ Live Server                   |
+|   作者: Ritwick Dey             |
+|   [インストール] ← これをクリック |
++---------------------------------+
+</code></pre>
+                                        </div>
+
+                                        <h5>ステップB：Live Serverの起動とプレビュー</h5>
+                                        <ol>
+                                            <li>VS CodeでプレビューしたいHTMLファイル（例: <code>profile.html</code>）を開きます。</li>
+                                            <li>
+                                                起動方法は2つあります。好きな方を選んでください。
+                                                <ul>
+                                                    <li><strong>方法1：右クリックメニュー</strong><br>
+                                                        コード編集エリアで右クリックし、表示されたメニューから「<strong>Open with Live Server</strong>」を選択します。
+                                                    </li>
+                                                    <li><strong>方法2：ステータスバーのボタン</strong><br>
+                                                        VS Codeのウィンドウ右下にある青いステータスバーに「<strong>Go Live</strong>」というボタンがあります。これをクリックします。
+<pre style="font-size: 0.8em; background-color: #3d3d3d; padding: 0.5em; border-radius: 4px;">
++------------------------------------------------------------------+
+| ... (あなたのコード) ...                                         |
++------------------------------------------------------------------+
+| ...                                     [ Go Live ] ← これをクリック |
++------------------------------------------------------------------+
+</pre>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <li>クリックすると、自動的に既定のブラウザが起動し、あなたのHTMLページが表示されます。</li>
+                                        </ol>
+
+                                        <h5>ステップC：リアルタイム更新の確認</h5>
+                                        <ol>
+                                            <li>ブラウザでページが表示されたら、VS Codeに戻ってHTMLファイルを編集してみましょう。（例：<code>&lt;h1&gt;</code>の中のテキストを変えてみる）</li>
+                                            <li>ファイルを保存（<code>Ctrl + S</code> または <code>Cmd + S</code>）します。</li>
+                                            <li>ブラウザを確認すると、ページが自動的にリロードされ、変更が反映されているはずです。</li>
+                                        </ol>
+                                        <p>この「書いて、保存して、すぐ確認」のサイクルが、Web制作の基本リズムになります。色々試してみてください！</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHtmlTwo" aria-expanded="false" aria-controls="collapseHtmlTwo">ステップ2：見出しと段落</button>
+                                </h2>
+                                <div id="collapseHtmlTwo" class="accordion-collapse collapse" data-bs-parent="#accordionHtml">
+                                    <div class="accordion-body">
+                                        <p><code>&lt;h1&gt;</code>はページで一番重要な大見出し、<code>&lt;p&gt;</code>は文章の段落を示すタグだ。君のプロフィールを書いてみよう。</p>
+                                        <div class="code-block"><pre><code>&lt;h1&gt;MISAのプロフィール&lt;/h1&gt;
+&lt;p&gt;プログラミングを勉強中の高校生です。&lt;/p&gt;</code></pre></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHtmlThree" aria-expanded="false" aria-controls="collapseHtmlThree">ステップ3：画像を入れてみよう！</button>
+                                </h2>
+                                <div id="collapseHtmlThree" class="accordion-collapse collapse" data-bs-parent="#accordionHtml">
+                                    <div class="accordion-body">
+                                        <p><code>&lt;img&gt;</code>タグで、ページに画像を埋め込める。画像の場所を示す`src`と、画像が表示できない時のための説明文`alt`が重要な属性だ。</p>
+                                        <p><strong>方法A：自分のPCにある画像を使う</strong></p>
+                                        <ol>
+                                            <li>表示したい画像をPCに用意して、<code>profile.html</code>と同じフォルダに置く。（例: `photo.jpg`）</li>
+                                            <li><code>src</code>属性に、そのファイル名を指定する。</li>
+                                        </ol>
+                                        <div class="code-block"><pre><code>&lt;img src="photo.jpg" alt="私のお気に入りの写真" width="300"&gt;</code></pre></div>
+                                        <p><strong>方法B：Web上の画像を使う</strong></p>
+                                        <ol>
+                                            <li>Webサイト上の画像の上で右クリックし、「画像アドレスをコピー」などを選択する。</li>
+                                            <li>コピーしたURLを、そのまま<code>src</code>属性に貼り付ける。</li>
+                                        </ol>
+                                        <div class="code-block"><pre><code>&lt;img src="https://.../some-image.png" alt="Webから見つけた画像" width="300"&gt;</code></pre></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="app-exercise" role="tabpanel" aria-labelledby="app-tab">
+                        <div class="accordion" id="accordionApp">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAppOne" aria-expanded="true" aria-controls="collapseAppOne">ステップ1：ファイルの準備</button>
+                                </h2>
+                                <div id="collapseAppOne" class="accordion-collapse collapse show" data-bs-parent="#accordionApp">
+                                    <div class="accordion-body">
+                                        <p><code>omikuji-app` のような新しいフォルダを準備し、<code>omikuji.html</code> と <code>script.js</code> の2つの空ファイルを作成する。HTML（見た目）とJavaScript（動き）のファイルを分けるのが、本格的な開発の第一歩だ。</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAppTwo" aria-expanded="false" aria-controls="collapseAppTwo">ステップ2：HTMLでページの骨格を作る</button>
+                                </h2>
+                                <div id="collapseAppTwo" class="accordion-collapse collapse" data-bs-parent="#accordionApp">
+                                    <div class="accordion-body">
+                                        <p><code>omikuji.html</code> に、ページの見た目となる部品を配置する。<code>id</code> を付けておくと、JavaScriptから操作する時の「目印」になって便利だ。</p>
+                                        <div class="code-block"><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt; &lt;title&gt;おみくじアプリ&lt;/title&gt; &lt;/head&gt;
+&lt;body&gt;
+    &lt;h1 id="result"&gt;今日の運勢は？&lt;/h1&gt;
+    &lt;button id="draw-button"&gt;おみくじを引く&lt;/button&gt;
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAppThree" aria-expanded="false" aria-controls="collapseAppThree">ステップ3：JavaScriptで動きをプログラミング</button>
+                                </h2>
+                                <div id="collapseAppThree" class="accordion-collapse collapse" data-bs-parent="#accordionApp">
+                                    <div class="accordion-body">
+                                        <p><code>script.js</code> を開き、アプリの「動き」を作っていく。コードにコメントで解説を入れたから、一行ずつ何をしているか確認してみよう。</p>
+                                        <div class="code-block"><pre><code>// --- 準備 --- 
+// HTMLの部品を、idを目印にして取得し、変数に入れる
+const resultH1 = document.getElementById('result');
+const drawButton = document.getElementById('draw-button');
+
+// 運勢の選択肢を「配列」というリストに用意しておく
+const fortunes = ['大吉', '中吉', '小吉', '吉', '凶', '大凶', '超大吉！'];
+
+// --- メインの処理 ---
+// ボタンに「クリックされたら」というイベントを設定する
+drawButton.addEventListener('click', () => {
+    // 0から配列の数-1までのランダムな整数を作る
+    const randomIndex = Math.floor(Math.random() * fortunes.length);
+    
+    // ランダムに選ばれた運勢を、h1の文字として表示する
+    resultH1.textContent = fortunes[randomIndex];
+});</code></pre></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="backend-exercise" role="tabpanel" aria-labelledby="backend-tab">
+                        <div class="accordion" id="accordionBackend">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBackendOne" aria-expanded="true" aria-controls="collapseBackendOne">概要：AIチャットの仕組み</button>
+                                </h2>
+                                <div id="collapseBackendOne" class="accordion-collapse collapse show" data-bs-parent="#accordionBackend">
+                                    <div class="accordion-body">
+                                        <p class="lead">いよいよ、君のチャットを本物のAIに接続する時が来た！Webページ（フロントエンド）とAIを安全に繋ぐ「バックエンドサーバー」をNode.jsで作成しよう。</p>
+                                        <div class="code-block"><pre><code>【AIチャットの仕組み】
+
+[君のブラウザ] 💻         &lt;-- (インターネット) --&gt;      [君のPCで動くサーバー] 🤖
+(index.html)                                          (server.js)
+   |                                                       |
+   | 1.「教えて！」とメッセージを送信                         |
+   +------------------------------------------------------>|
+   |                                                       | 2. メッセージをAIに転送
+   |                                                       +------------------> [GoogleのAI] 🧠
+   |                                                       |
+   |                                                       | 4. AIの返事を君に転送
+   |                                                       &lt;------------------+
+   | 5. AIの返事を画面に表示                                  | 3. AIが返事を生成
+   |&lt;------------------------------------------------------+
+   |</code></pre></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBackendTwo" aria-expanded="false" aria-controls="collapseBackendTwo">ステップ1：APIキーの準備</button>
+                                </h2>
+                                <div id="collapseBackendTwo" class="accordion-collapse collapse" data-bs-parent="#accordionBackend">
+                                    <div class="accordion-body">
+                                        <p><a href="https://aistudio.google.com/app" target="_blank">Google AI Studio</a>にアクセスし、GoogleアカウントでログインしてAPIキーを取得する。<strong>このキーはパスワードと同じくらい重要だ。絶対に他人に教えたり、GitHubのような公開サイトにアップロードしたりしないこと。</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBackendThree" aria-expanded="false" aria-controls="collapseBackendThree">ステップ2：バックエンドのプロジェクト準備</button>
+                                </h2>
+                                <div id="collapseBackendThree" class="accordion-collapse collapse" data-bs-parent="#accordionBackend">
+                                    <div class="accordion-body">
+                                        <p>まず、このWebページ（index.html）とは別の場所に、新しいフォルダ(`ai-chat-backend`など)を作ろう。そして、コマンドプロンプトでそのフォルダに<code>cd</code>コマンドで移動してから、下のコマンドを順番に実行する。</p>
+                                        <div class="code-block"><code>npm init -y<br>npm install express @google/generative-ai dotenv cors</code></div>
+                                        <p>これにより、バックエンドサーバーに必要な部品（パッケージ）がインストールされる。</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBackendFour" aria-expanded="false" aria-controls="collapseBackendFour">ステップ3：APIキーを安全に保管する</button>
+                                </h2>
+                                <div id="collapseBackendFour" class="accordion-collapse collapse" data-bs-parent="#accordionBackend">
+                                    <div class="accordion-body">
+                                        <p>プロジェクトフォルダの中に、<code>.env</code>という名前で新しいファイルを作成し、以下の内容を書き込む。<code>"取得したキー"</code>の部分は、ステップ1で取得した実際のAPIキーに置き換えよう。</p>
+                                        <div class="code-block"><code>GEMINI_API_KEY="取得したキー"</code></div>
+                                        <p>この<code>.env</code>ファイルのおかげで、大事なキーをコードの中に直接書かずに済む。</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBackendFive" aria-expanded="false" aria-controls="collapseBackendFive">ステップ4：バックエンドサーバーのコードを書く</button>
+                                </h2>
+                                <div id="collapseBackendFive" class="accordion-collapse collapse" data-bs-parent="#accordionBackend">
+                                    <div class="accordion-body">
+                                        <p>次に、同じフォルダに<code>server.js</code>というファイルを作成し、下のコードをすべてコピーして貼り付けよう。これが、君のWebページとAIを繋ぐ中継役のプログラムだ。</p>
+                                        <div class="code-block"><pre><code>// 必要なパッケージを読み込む
+const express = require('express');
+const { GoogleGenerativeAI } = require('@google/generative-ai');
+const dotenv = require('dotenv');
+const cors = require('cors');
+
+// .envファイルから環境変数を読み込む
+dotenv.config();
+
+// Expressアプリを初期化
+const app = express();
+const port = 3000;
+
+// CORSとJSONのミドルウェアを設定
+app.use(cors()); // これで、このWebページからのアクセスが許可される
+app.use(express.json()); // 送られてきたJSONデータを読めるようにする
+
+// Gemini AIを初期化
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+
+// '/chat' というURLへのリクエストを処理する
+app.post('/chat', async (req, res) => {
+  try {
+    // ユーザーからのメッセージを取得
+    const userMessage = req.body.message;
+    if (!userMessage) {
+      return res.status(400).json({ error: 'メッセージが空です' });
+    }
+
+    // Geminiモデルを取得して、AIにメッセージを送信
+    const model = genAI.getGenerativeModel({ model: 'gemini-1.0-pro' });
+    const result = await model.generateContent(userMessage);
+    const response = await result.response;
+    const aiReply = response.text();
+
+    // AIの返事をWebページに送り返す
+    res.json({ reply: aiReply });
+
+  } catch (error) {
+    console.error('エラー:', error);
+    res.status(500).json({ error: 'AIとの通信中にエラーが発生しました。' });
+  }
+});
+
+// サーバーを起動
+app.listen(port, () => {
+  console.log(`サーバーが http://localhost:${port} で起動しました`);
+});
+</code></pre></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBackendSix" aria-expanded="false" aria-controls="collapseBackendSix">ステップ5：バックエンドサーバーを起動！</button>
+                                </h2>
+                                <div id="collapseBackendSix" class="accordion-collapse collapse" data-bs-parent="#accordionBackend">
+                                    <div class="accordion-body">
+                                        <p>いよいよ最終ステップだ。コマンドプロンプト（ターミナル）で、<code>ai-chat-backend</code>フォルダにいることを確認したら、以下のコマンドでサーバーを起動しよう。</p>
+                                        <div class="code-block"><code>node server.js</code></div>
+                                        <p>「サーバーが http://localhost:3000 で起動しました」と表示されたら成功だ！<strong>このコマンドプロンプトは開いたままにしておくこと。</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBackendTroubleshoot" aria-expanded="false" aria-controls="collapseBackendTroubleshoot">【うまくいかない時は】エラー解決のヒント</button>
+                                </h2>
+                                <div id="collapseBackendTroubleshoot" class="accordion-collapse collapse" data-bs-parent="#accordionBackend">
+                                    <div class="accordion-body">
+                                        <p>サーバーを起動したり、チャットを試した時にエラーが出た場合、コマンドプロンプトのメッセージに応じて以下の点を確認してみてください。</p>
+                                        
+                                        <h5 class="mt-4">エラー: <code>404 Not Found</code> (モデルが見つからない)</h5>
+                                        <p>Google側がAIモデルへのアクセスを拒否していることを示します。原因は複合的です。</p>
+                                        <ol>
+                                            <li><strong>APIキーの確認</strong><br>
+                                                <code>.env</code>ファイルの<code>GEMINI_API_KEY="..."</code>が、<code>"</code>を含めて正しく設定されていますか？確実なのは、APIキーを一度作り直してみることです。</li>
+                                            <li><strong>Vertex AI APIの有効化</strong><br>
+                                                <a href="https://console.cloud.google.com/" target="_blank">Google Cloud Console</a>で、プロジェクトの「APIとサービス」から『<strong>Vertex AI API</strong>』を検索し、有効にしてください。</li>
+                                            <li><strong>請求先アカウントのリンク</strong><br>
+                                                「お支払い」メニューで、プロジェクトに請求先アカウントがリンクされているか確認してください。リンクされていない場合は設定が必要です。（無料枠を超えない限り課金されません）</li>
+                                        </ol>
+                                        <p class="small text-muted">※上記2や3を変更した後は、設定が反映されるまで10分以上待ってからサーバーを再起動すると確実です。</p>
+
+                                        <h5 class="mt-4">エラー: <code>Cannot find module 'express'</code> (など)</h5>
+                                        <p>これは、サーバーを動かすために必要な部品（パッケージ）がインストールされていないことを意味します。</p>
+                                        <ul>
+                                            <li><strong>解決策：</strong>コマンドプロンプトで <code>npm install</code> というコマンドを実行して、必要な部品をすべてインストールしてください。</li>
+                                        </ul>
+
+                                        <h5 class="mt-4">エラー: <code>address already in use :::3000</code></h5>
+                                        <p>Webサーバーが使おうとしている「ポート番号3000」が、既に他のアプリケーションによって使用されています。</p>
+                                        <ul>
+                                            <li><strong>解決策：</strong>他の開発用サーバー（VS CodeのLive Serverなど）やアプリケーションを停止してから、もう一度 <code>node server.js</code> を試してみてください。</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="summary" class="section">
+                <h2>7. ここからが君のスタートライン</h2>
+                <p>これで、君は未来を創るクリエイターとしての第一歩を踏み出した。プログラミングのスキルは、アイデアを形にするための最強の武器になる。</p>
+                <p>壁にぶつかったら、いつでもAIサポーターに相談してください。君の創造力が、世界をあっと言わせる日を楽しみにしています！</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 MISA_1009 Training.</p>
+        </footer>
+    </div>
+
+    <div class="chat-widget" id="chat-widget">
+        <div class="chat-header" id="chat-header">
+            <span>AI サポート</span>
+        </div>
+        <div class="chat-content-wrapper">
+            <div class="chat-body" id="chat-body"></div>
+            <div class="chat-footer">
+                <input type="text" id="chat-input" placeholder="メッセージを入力...">
+                <button id="chat-send">送信</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- Theme Toggle Script --- 
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                themeToggle.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        }
+
+        // --- New Chat Widget Script ---
+        const chatWidget = document.getElementById('chat-widget');
+        const chatHeader = document.getElementById('chat-header');
+        const chatBody = document.getElementById('chat-body');
+        const chatInput = document.getElementById('chat-input');
+        const chatSendButton = document.getElementById('chat-send');
+
+        chatHeader.addEventListener('click', () => {
+            chatWidget.classList.toggle('open');
+            if (chatWidget.classList.contains('open') && chatBody.children.length === 0) {
+                setTimeout(() => addBotMessage('こんにちは！AIサポートです。何でも質問してください。'), 500);
+            }
+        });
+
+        chatSendButton.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+
+        function sendMessage() {
+            const messageText = chatInput.value.trim();
+            if (messageText === '') return;
+            addUserMessage(messageText);
+            chatInput.value = '';
+            chatInput.disabled = true;
+            const thinkingMessage = addBotMessage('考え中...');
+            fetch('http://localhost:3000/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: messageText }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                thinkingMessage.textContent = data.reply || 'うまく聞き取れませんでした。';
+            })
+            .catch(error => {
+                thinkingMessage.textContent = 'エラーが発生しました。バックエンドサーバーが起動しているか確認してください。';
+            })
+            .finally(() => {
+                chatInput.disabled = false;
+                chatInput.focus();
+            });
+        }
+
+        function addUserMessage(text) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('chat-message', 'user');
+            messageElement.textContent = text;
+            chatBody.appendChild(messageElement);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function addBotMessage(text) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('chat-message', 'bot');
+            messageElement.textContent = text;
+            chatBody.appendChild(messageElement);
+            chatBody.scrollTop = chatBody.scrollHeight;
+            return messageElement;
+        }
+
+        // --- Accordion Auto-Scroll Script ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabContent = document.querySelector('#exerciseTabContent');
+            if (!tabContent) return;
+
+            // Listen for accordion items being shown and scroll to them
+            tabContent.addEventListener('shown.bs.collapse', function(event) {
+                const accordionHeader = event.target.previousElementSibling;
+                if (accordionHeader) {
+                    const headerTop = accordionHeader.offsetTop;
+                    const containerTop = tabContent.offsetTop;
+                    
+                    const scrollPosition = headerTop - containerTop;
+
+                    tabContent.scrollTo({
+                        top: scrollPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+
+            // Reset scroll to top when switching tabs
+            const exerciseTabs = document.querySelectorAll('#exerciseTab button[data-bs-toggle="tab"]');
+            exerciseTabs.forEach(tab => {
+                tab.addEventListener('shown.bs.tab', function() {
+                    tabContent.scrollTop = 0;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
